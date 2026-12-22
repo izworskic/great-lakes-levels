@@ -92,7 +92,7 @@
       "@id": "https://chrisizworski.com/#person",
       "name": "Chris Izworski",
       "url": "https://chrisizworski.com/",
-      "image": "https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg",
+      "image": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
       "sameAs": [
         "https://chrisizworski.com/chris-izworski/",
         "https://github.com/izworskic",
@@ -206,6 +206,12 @@ footer.site a { color: var(--muted); }
 .bay-note img{display:block;width:100%;height:auto}
 .bay-note figcaption{font-size:1rem;line-height:1.5;color:var(--muted);margin-top:.55rem}
 </style>
+<style>
+.shore-editor{display:flex;align-items:center;gap:clamp(12px,3vw,24px);margin:24px 0}
+.shore-editor img{width:clamp(78px,22vw,136px);flex:none;height:auto;border-radius:50%}
+.shore-editor h1,.shore-editor .byline{margin:0 0 6px}
+@media(max-width:470px){.shore-editor h1{font-size:26px}.shore-editor .byline{font-size:14px;line-height:1.5}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -222,8 +228,8 @@ footer.site a { color: var(--muted); }
     <a href="https://greatlakeslevels.org/chris-izworski">About</a>
   </nav>
 </header>
-<h1>Chris Izworski</h1>
-<div class="byline">Creator and maintainer of Great Lakes Levels, Bay City, Michigan</div>
+<div class="shore-editor"><img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" decoding="async"><div><h1>Chris Izworski</h1>
+<div class="byline">Creator and maintainer of Great Lakes Levels · Bay City, Michigan</div></div></div>
 <p>Chris Izworski built and maintains <a href="/">Great Lakes Levels</a>, a free tool for reading current lake levels alongside historical records and shoreline context. He lives on Saginaw Bay near Bay City, Michigan, and created the project around the questions shoreline property owners ask.</p>
 
 <p>The site brings together information from NOAA, the U.S. Army Corps of Engineers, and Canadian agencies. Its lake and region pages help readers compare past high-water periods, understand local exposure, and find the official sources behind a measurement.</p>
