@@ -76,3 +76,16 @@ for (const path of htmlFiles) {
   assert.ok(structuredUrls.every(url => normalized(url) === normalized(canonical)), `${path} page-level structured URLs must match its canonical link`);
 }
 console.log(`Creator authority checks passed for ${htmlFiles.length} HTML pages.`);
+
+// A profile photo must be visible, attributed to the right person and discoverable.
+{
+  const page = readFileSync('chris-izworski/index.html', 'utf8');
+  const photo = 'https://chrisizworski.com/assets/portraits/chris-izworski.webp';
+  const nodes = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(match => JSON.parse(match[1])['@graph'] ?? []);
+  assert.equal(nodes.find(n => n['@type'] === 'Person' && n['@id'] === 'https://chrisizworski.com/#person')?.image, photo);
+  assert.ok(page.split('<body').at(-1).includes('<img src="' + photo + '" alt="Chris Izworski'));
+  const map = readFileSync('sitemap.xml', 'utf8');
+  const entry = map.split('<url>').find(s => s.includes('<loc>https://greatlakeslevels.org/chris-izworski</loc>'));
+  assert.ok(entry?.split('</url>')[0].includes('<image:loc>' + photo + '</image:loc>'));
+}
