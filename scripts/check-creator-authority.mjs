@@ -89,3 +89,34 @@ console.log(`Creator authority checks passed for ${htmlFiles.length} HTML pages.
   const entry = map.split('<url>').find(s => s.includes('<loc>https://greatlakeslevels.org/chris-izworski</loc>'));
   assert.ok(entry?.split('</url>')[0].includes('<image:loc>' + photo + '</image:loc>'));
 }
+
+// Readers should be able to trace the bay photos and check both reference levels.
+{
+  const map = readFileSync('sitemap.xml', 'utf8');
+  const author = readFileSync('chris-izworski/index.html', 'utf8');
+  const guide = readFileSync('saginaw-bay/index.html', 'utf8');
+  assert.ok(author.includes('https://www.saveourshoreline.org/board-of-directors'));
+  assert.ok(author.includes('href="/saginaw-bay#photo-record"') && guide.includes('id="photo-record"'));
+  assert.ok(guide.includes('href="/chris-izworski#same-gauge"') && author.includes('id="same-gauge"'));
+  assert.match(guide, /Low water datum · 577\.5 ft/);
+  assert.match(guide, /Ordinary high water mark · 580\.5 ft/);
+  assert.ok(guide.includes('ordinary-high-water-mark-ohwm'));
+  assert.ok(guide.includes('stationhome.html?id=9075035'));
+  const photos = new Set();
+  for (const [slug, html] of [['chris-izworski', author], ['saginaw-bay', guide]]) {
+    const url = 'https://greatlakeslevels.org/' + slug;
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const lead = graph.find(node => node.url === url).primaryImageOfPage;
+    const image = lead.contentUrl ? lead : graph.find(node => node['@id'] === lead['@id']);
+    assert.equal(image.creator['@id'], personId);
+    assert.ok(html.includes('href="' + image.url + '"'));
+    const entry = map.split('<url>').find(s => s.includes('<loc>' + url + '</loc>'))?.split('</url>')[0];
+    assert.ok(entry?.includes('<image:loc>' + image.contentUrl + '</image:loc>'), slug);
+    assert.ok(entry.includes('<lastmod>' + graph.find(node => node.url === url).dateModified + '</lastmod>'), slug);
+    for (const prefix of ['<img src="', 'property="og:image" content="', 'name="twitter:image" content="']) {
+      assert.ok(html.includes(prefix + image.contentUrl + '"'), slug);
+    }
+    photos.add(image.contentUrl);
+  }
+  assert.equal(photos.size, 2);
+}

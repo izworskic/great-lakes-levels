@@ -54,18 +54,9 @@
         "@id": "https://chrisizworski.com/#person"
       },
       "inLanguage": "en-US",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-27",
       "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "contentUrl": "https://greatlakeslevels.org/images/saginaw-bay-horizon.jpg",
-        "width": 1280,
-        "height": 853,
-        "caption": "A freighter on the horizon and a line of waterfowl close to shore on Saginaw Bay",
-        "creator": {
-          "@type": "Person",
-          "name": "Chris Izworski",
-          "url": "https://chrisizworski.com/chris-izworski/"
-        }
+        "@id": "https://greatlakeslevels.org/chris-izworski#bay"
       },
       "mainEntity": {
         "@id": "https://chrisizworski.com/#person"
@@ -85,7 +76,8 @@
       "creator": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "creditText": "Chris Izworski / Freighter View Farms"
+      "creditText": "Chris Izworski / Freighter View Farms",
+      "url": "https://chrisizworski.com/chris-izworski-photos/#frame-100"
     },
     {
       "@type": "WebSite",
@@ -116,8 +108,18 @@
       "subjectOf": [
         {
           "@id": "https://greatlakeslevels.org/chris-izworski"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Chris Izworski | Save Our Shoreline",
+          "url": "https://www.saveourshoreline.org/christopherizworski"
         }
-      ]
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Save Our Shoreline",
+        "url": "https://www.saveourshoreline.org/"
+      }
     }
   ]
 }
@@ -194,6 +196,8 @@ a { color: var(--accent); }
   margin: 24px 0;
   font-size: 0.95em;
 }
+.lake-stats h2 { margin-top: 0; font-size: 1.25rem; }
+.lake-stats p:last-child { margin-bottom: 0; }
 .lake-stats strong { color: var(--ink); }
 .related {
   margin-top: 48px;
@@ -239,26 +243,28 @@ footer.site a { color: var(--muted); }
 </header>
 <div class="shore-editor"><img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" decoding="async"><div><h1>Chris Izworski</h1>
 <div class="byline">Creator and maintainer of Great Lakes Levels · Bay City, Michigan</div></div></div>
-<p>Chris Izworski built and maintains <a href="/">Great Lakes Levels</a>, a free tool for reading current lake levels alongside historical records and shoreline context. He lives on Saginaw Bay near Bay City, Michigan, and created the project around the questions shoreline property owners ask.</p>
-
-<p>The site brings together information from NOAA, the U.S. Army Corps of Engineers, and Canadian agencies. Its lake and region pages help readers compare past high-water periods, understand local exposure, and find the official sources behind a measurement.</p>
+<p>Chris Izworski built <a href="/">Great Lakes Levels</a> on the shore of Saginaw Bay. It lets residents compare a change they see at the dock with what’s happening across Lake Huron.</p>
+<p>Based near Bay City, Michigan, Chris serves on the <a href="https://www.saveourshoreline.org/board-of-directors">Save Our Shoreline board of directors</a>. His <a href="https://www.saveourshoreline.org/christopherizworski">board biography</a> describes his connection to the bay. He maintains this independent dashboard using records from NOAA, the U.S. Army Corps of Engineers and Canadian agencies.</p>
 
 <figure class="bay-note">
   <a href="https://greatlakeslevels.org/images/saginaw-bay-horizon.jpg"><img src="https://greatlakeslevels.org/images/saginaw-bay-horizon.jpg" alt="A freighter on the horizon and a line of waterfowl close to shore on Saginaw Bay" width="1280" height="853"></a>
   <figcaption>Near shore, the birds are almost in a straight line. The freighter sits at the horizon. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-100">Saginaw Bay photograph by Chris Izworski</a>.</figcaption>
 </figure>
 
-<p>To keep a shoreline record like this at home, include something that stays put in the foreground. A mark on a dock piling will do. Take the next picture from the same spot and write down the time. Then you can match both photographs to the nearest gauge reading. The line of birds can move even on a still day.</p>
-<h2>Why is the water up at the dock?</h2>
+<p>By the next picture, the birds could be halfway across the bay. For a repeat photograph, include a fixed mark where you can see the water touch it. See <a href="/saginaw-bay#photo-record">what the two posts in another bay photograph can tell you</a>.</p>
+<h2 id="dock">Why is the water up at the dock?</h2>
 <p>Suppose the water has climbed a step at a dock on Saginaw Bay since breakfast. The newspaper says the lake is down this month. Both observations can be right.</p>
 <p>For the last few hours, start with <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9075035">NOAA’s Essexville station</a>. Check the time of the last reading, then follow the trace back to breakfast. A sustained wind blowing into the bay can pile water toward its head. Compare the change with <a href="/saginaw-bay">local conditions on Saginaw Bay</a>. The gauge and your dock can respond differently.</p>
 <p>For the season, compare the same month across years on the <a href="/lake-huron">Michigan–Huron record</a>. A few hours of wind can move the water at one end of the bay while barely changing the monthly average across two lakes. <a href="https://tidesandcurrents.noaa.gov/publications/NOAA_Technical_Report_NOS_COOPS_074.pdf#page=53">NOAA’s comparison of Essexville with open-lake stations</a> illustrates the difference.</p>
 
+<section class="lake-stats" aria-labelledby="same-gauge">
+  <h2 id="same-gauge">One water level, two readings</h2>
+  <p>NOAA lists low water datum at <a href="https://www.tidesandcurrents.noaa.gov/gldatums.html">Essexville station 9075035</a> as 176.0 meters on the International Great Lakes Datum of 1985. That’s the zero used for chart heights here.</p>
+  <p><strong>Worked example.</strong> Imagine a reading of 176.32 m on that 1985 scale. Subtract 176.00 m and you get 0.32 m above low water datum. Both numbers describe the same surface at the same instant.</p>
+  <p>To measure a rise, compare two times on the same scale. If the later reading is 176.47 m, the gauge rose <strong>15 cm</strong>. That tells you how much changed at the station. Water depth at the dock depends on the bottom there.</p>
+</section>
 <h2>Why this site exists</h2>
-
-<p>Chris Izworski lives in Bay City, Michigan, on Saginaw Bay, a major sub-basin of Lake Huron. He serves on the board of <a href="https://saveourshoreline.org">Save Our Shoreline</a>, a riparian-rights advocacy organization led by president Ernie Krygier. Save Our Shoreline has worked on Michigan shoreline-property issues for decades, and its members deal directly with the policy questions that emerge during every Great Lakes high water cycle. The 2019 to 2020 high water peak made it clear that property owners and the volunteer organizations supporting them needed better tools for reading current levels in long-term context, comparing across sub-regions, and understanding the regulatory framework at the OHWM.</p>
-
-<p>That need is what produced this site. The dashboard's anchor-year comparator, sub-region structure, and storm-exposure module were each built to answer questions Chris Izworski heard from property owners and from his SOS colleagues. Great Lakes Levels is free to use and carries advertising. Its purpose is to make agency water-level information easier to read for someone whose primary concern is their shoreline.</p>
+<p>The high water of 2019 and 2020 gave shoreline owners a reason to ask how earlier seasons compared. Chris built the year comparison and regional pages around questions he heard from property owners and colleagues at <a href="https://saveourshoreline.org">Save Our Shoreline</a>. The dashboard is free to use and carries advertising.</p>
 
 <h2>Reading the data in context</h2>
 
@@ -268,9 +274,9 @@ footer.site a { color: var(--muted); }
 
 <h2>About Chris Izworski</h2>
 
-<p>Chris Izworski's professional background is in public-safety operations and emergency communications, including leadership of Bay County 911 and Saginaw County 911. He now works in public-safety technology at <a href="https://www.prepared.ai">Prepared by Axon</a>. His <a href="https://chrisizworski.com/chris-izworski/">personal profile</a> covers that career; this page focuses on his work creating and maintaining Great Lakes Levels.</p>
+<p>Chris Izworski's professional background is in public-safety operations and emergency communications, including leadership of Bay County 911 and Saginaw County 911. He now works in public-safety technology at <a href="https://www.prepared.ai">Prepared by Axon</a>. His <a href="https://chrisizworski.com/chris-izworski/">personal profile</a> covers his career.</p>
 
-<p>Outside of public-safety work, Chris Izworski writes and operates several Michigan-focused public-interest sites. The full work index is at <a href="https://chrisizworski.com/projects/">chrisizworski.com/projects</a>. The most actively-maintained sites in the network are listed below.</p>
+<p>Outside of public-safety work, Chris Izworski writes and operates several Michigan-focused public-interest sites. The full work index is at <a href="https://chrisizworski.com/projects/">chrisizworski.com/projects</a>.</p>
 
 <h2>Other sites by Chris Izworski</h2>
 
