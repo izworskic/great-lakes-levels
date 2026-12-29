@@ -54,7 +54,7 @@
         "@id": "https://chrisizworski.com/#person"
       },
       "inLanguage": "en-US",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-29T17:32:45Z",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "contentUrl": "https://greatlakeslevels.org/images/saginaw-bay-horizon.jpg",
@@ -221,6 +221,8 @@ footer.site a { color: var(--muted); }
 .shore-editor h1,.shore-editor .byline{margin:0 0 6px}
 @media(max-width:470px){.shore-editor h1{font-size:26px}.shore-editor .byline{font-size:14px;line-height:1.5}}
 </style>
+<link rel="stylesheet" href="/chris-izworski/essexville.css">
+<script defer src="/chris-izworski/essexville.js"></script>
 </head>
 <body>
 <div class="container">
@@ -238,7 +240,8 @@ footer.site a { color: var(--muted); }
   </nav>
 </header>
 <div class="shore-editor"><img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" decoding="async"><div><h1>Chris Izworski</h1>
-<div class="byline">Creator and maintainer of Great Lakes Levels · Bay City, Michigan</div></div></div>
+<div class="byline">Creator and maintainer of Great Lakes Levels · Bay City, Michigan</div>
+<a href="#essexville">Compare two days at the Essexville gauge</a></div></div>
 <p>Chris Izworski built and maintains <a href="/">Great Lakes Levels</a>, a free tool for reading current lake levels alongside historical records and shoreline context. He lives on Saginaw Bay near Bay City, Michigan, and created the project around the questions shoreline property owners ask.</p>
 
 <p>The site brings together information from NOAA, the U.S. Army Corps of Engineers, and Canadian agencies. Its lake and region pages help readers compare past high-water periods, understand local exposure, and find the official sources behind a measurement.</p>
@@ -263,6 +266,72 @@ footer.site a { color: var(--muted); }
 <h2>Reading the data in context</h2>
 
 <p>The <a href="/data-sources">data sources page</a> describes the agency records and the <a href="/about">project background</a> explains the interpretation approach. Follow those sources when you need the underlying measurement, station, date, or datum. The site's shoreline and regulatory material is general reference, rather than a property survey or a substitute for an agency determination.</p>
+
+<section id="essexville" aria-labelledby="essexville-title">
+  <h3 id="essexville-title">Which day had higher water?</h3>
+  <p>That depends on when you looked. At 5 a.m. on March 27, 2026, NOAA’s Essexville gauge read 1.1 inches higher than it did at the same hour on May 1. An hour later, May had the higher reading. By 6 p.m., the March reading was <strong>16.7 inches lower</strong>.</p>
+
+  <div class="comparison" hidden>
+    <div class="measurements">
+      <div class="march"><span>March 27</span><strong></strong></div>
+      <div class="may"><span>May 1</span><strong></strong></div>
+    </div>
+    <div class="plot" aria-hidden="true">
+      <div class="axis"><span>176.7</span><span>176.5</span><span>176.3</span><span>176.1</span></div>
+      <svg viewBox="0 0 320 150" preserveAspectRatio="none">
+        <path d="M0 0H320 M0 50H320 M0 100H320 M0 150H320" stroke="#d5d8ce"/>
+        <polyline class="march"/>
+        <polyline class="may" stroke-dasharray="7 5"/>
+        <line y1="0" y2="150" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <i class="march"></i><i class="may"></i>
+      <div class="hours"><span>2 am</span><span>6 am</span><span>10 am</span><span>2 pm</span><span>6 pm</span></div>
+    </div>
+    <div class="clock">
+      <label for="essexville-hour">Hour (EDT)</label>
+      <output for="essexville-hour"></output>
+    </div>
+    <input type="range" min="2" max="18" step="1" value="18" id="essexville-hour">
+    <div class="jump">
+      <button type="button" value="5">5 a.m.</button>
+      <button type="button" value="6">6 a.m.</button>
+      <button type="button" value="10">10 a.m.</button>
+      <button type="button" value="18">6 p.m.</button>
+    </div>
+  </div>
+
+  <p>At 6 p.m. on March 27, Chris Izworski watched a <a href="https://michiganbirdingreport.com/chris-izworski-saginaw-bay-birding#lesser-yellowlegs-march-27-2026">Lesser Yellowlegs</a> run along an exposed sandbar on Saginaw Bay. At 7 a.m. on May 1, <a href="https://michiganbirdingreport.com/chris-izworski-saginaw-bay-birding#trumpeter-swans-may-1-2026">five Trumpeter Swans</a> landed on open water.</p>
+  <p>The gauge measures water elevation at Essexville. It can’t tell you the depth over that sandbar or why the birds were there.</p>
+
+  <details>
+    <summary>See the hourly readings and the math</summary>
+    <p>NOAA CO-OPS station 9075035, Essexville, Michigan. The <a href="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&amp;application=GreatLakesLevels&amp;begin_date=20260327%2006:00&amp;end_date=20260327%2022:00&amp;datum=IGLD&amp;station=9075035&amp;time_zone=gmt&amp;units=metric&amp;format=json">March 27</a> and <a href="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=hourly_height&amp;application=GreatLakesLevels&amp;begin_date=20260501%2006:00&amp;end_date=20260501%2022:00&amp;datum=IGLD&amp;station=9075035&amp;time_zone=gmt&amp;units=metric&amp;format=json">May 1</a> records give verified hourly heights in meters relative to the International Great Lakes Datum of 1985. Subtract four hours from UTC for local time on both dates.</p>
+    <p>At 5 a.m., the March reading was 0.028 meters higher (176.589 − 176.561). At 6 p.m., the May reading was 0.423 meters higher (176.609 − 176.186). Divide each difference by 0.0254 to convert meters to inches, then round to one decimal place.</p>
+    <table>
+      <caption>Essexville water elevation in 2026</caption>
+      <thead><tr><th scope="col">EDT</th><th scope="col">Mar 27 (m)</th><th scope="col">May 1 (m)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2 a.m.</th><td>176.666</td><td>176.621</td></tr>
+        <tr><th scope="row">3 a.m.</th><td>176.640</td><td>176.589</td></tr>
+        <tr><th scope="row">4 a.m.</th><td>176.616</td><td>176.590</td></tr>
+        <tr><th scope="row">5 a.m.</th><td>176.589</td><td>176.561</td></tr>
+        <tr><th scope="row">6 a.m.</th><td>176.532</td><td>176.577</td></tr>
+        <tr><th scope="row">7 a.m.</th><td>176.470</td><td>176.580</td></tr>
+        <tr><th scope="row">8 a.m.</th><td>176.355</td><td>176.582</td></tr>
+        <tr><th scope="row">9 a.m.</th><td>176.305</td><td>176.565</td></tr>
+        <tr><th scope="row">10 a.m.</th><td>176.223</td><td>176.597</td></tr>
+        <tr><th scope="row">11 a.m.</th><td>176.266</td><td>176.598</td></tr>
+        <tr><th scope="row">12 p.m.</th><td>176.228</td><td>176.597</td></tr>
+        <tr><th scope="row">1 p.m.</th><td>176.189</td><td>176.590</td></tr>
+        <tr><th scope="row">2 p.m.</th><td>176.229</td><td>176.587</td></tr>
+        <tr><th scope="row">3 p.m.</th><td>176.224</td><td>176.596</td></tr>
+        <tr><th scope="row">4 p.m.</th><td>176.212</td><td>176.588</td></tr>
+        <tr><th scope="row">5 p.m.</th><td>176.223</td><td>176.641</td></tr>
+        <tr><th scope="row">6 p.m.</th><td>176.186</td><td>176.609</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
 
 <p>The <a href="https://github.com/izworskic/great-lakes-levels">public repository</a> contains the deployed HTML and compiled assets. Its <a href="https://github.com/izworskic/great-lakes-levels/blob/main/README.md">deployment notes</a> make clear that the original React source is not included. This lets readers distinguish the published site they can inspect from source code that is not available in that repository.</p>
 

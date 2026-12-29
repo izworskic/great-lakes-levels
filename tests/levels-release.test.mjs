@@ -47,3 +47,32 @@ test("release labels fallback, does not reuse another local station, and does no
  assert.ok(bundle.includes("Historical observations unavailable"));
  assert.ok(bundle.includes("Observed: "));
 });
+
+test("Essexville field notes use the same clock hour for each NOAA comparison", () => {
+  const bio = readFileSync(join(root, "chris-izworski/index.html"), "utf8");
+  const section = bio.split('<section id="essexville"')[1].split('</section>')[0];
+  assert.ok(bio.includes('href="#essexville"'));
+  const date = bio.match(/"dateModified": "([^"]+)"/)[1];
+  assert.ok(date.includes("T") && Number.isFinite(Date.parse(date)));
+  const xml = readFileSync(join(root, "sitemap.xml"), "utf8");
+  assert.ok(xml.split("chris-izworski</loc>")[1].split("</url>")[0].includes("<lastmod>" + date + "</lastmod>"));
+  const pairs = [...section.matchAll(/<th scope="row">([^<]+)<\/th><td>([\d.]+)<\/td><td>([\d.]+)<\/td>/g)];
+  assert.equal(pairs.length, 17);
+  for (const [index, [, time, march, may]] of pairs.entries()) {
+    const hour = index + 2;
+    assert.equal(time, (hour % 12 || 12) + (hour < 12 ? " a.m." : " p.m."));
+    for (const height of [march, may]) assert.match(height, /^176\.\d{3}$/);
+  }
+  for (const [hour, difference] of [[5, "1.1"], [6, "-1.8"], [7, "-4.3"], [10, "-14.7"], [18, "-16.7"]]) {
+    const [, , march, may] = pairs[hour - 2];
+    assert.equal(((Number(march) - Number(may)) / 0.0254).toFixed(1), difference);
+  }
+  for (const day of ["20260327", "20260501"]) {
+    assert.ok(section.includes("begin_date=" + day + "%2006:00&amp;end_date=" + day + "%2022:00"));
+  }
+  assert.equal(section.match(/datum=IGLD&amp;station=9075035&amp;time_zone=gmt&amp;units=metric/g)?.length, 2);
+  for (const asset of ["essexville.css", "essexville.js"]) {
+    assert.ok(bio.includes('"/chris-izworski/' + asset + '"'));
+    assert.ok(existsSync(join(root, "chris-izworski", asset)));
+  }
+});
