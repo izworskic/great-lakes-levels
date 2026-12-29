@@ -1,0 +1,88 @@
+#essexville {
+  --march: #006863;
+  --may: #9c441e;
+  border-block: 1px solid var(--rule);
+  margin: 24px 0;
+  padding: 20px 0 12px;
+  scroll-margin-top: 12px;
+}
+#essexville h3 { font-size: clamp(21px, 4vw, 25px); line-height: 1.25; margin: 0 0 12px; }
+#essexville .comparison, #essexville details {
+  font: 0.92rem/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#essexville .comparison {
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  margin-bottom: 18px;
+  padding: clamp(12px, 3vw, 22px);
+}
+#essexville .march { color: var(--march); }
+#essexville .may { color: var(--may); }
+#essexville .measurements { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#essexville .measurements span { font-weight: 600; }
+#essexville .measurements span::before {
+  display: inline-block;
+  content: "";
+  width: 22px;
+  margin: 0 7px 4px 0;
+  border-top: 3px solid;
+}
+#essexville .measurements .may span::before { border-top-style: dashed; }
+#essexville .measurements strong { display: block; font: clamp(1.18rem, 5vw, 2rem)/1.25 Georgia, serif; }
+#essexville .plot {
+  position: relative;
+  height: clamp(140px, 31vw, 205px);
+  margin: 24px 10px 36px 44px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+#essexville svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#essexville polyline { fill: none; stroke: currentColor; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#essexville .plot i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  border: 2px solid #fffefa;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+}
+#essexville .plot i.may { border-radius: 1px; width: 10px; height: 10px; }
+#essexville .axis, #essexville .hours {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  line-height: 1;
+}
+#essexville .axis { inset: -0.5em auto -0.5em -44px; flex-direction: column; }
+#essexville .hours { inset: calc(100% + 10px) 0 auto; }
+#essexville .hours span { white-space: nowrap; width: 3em; margin-inline: -1.5em; text-align: center; }
+#essexville .clock { display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+#essexville output { font-weight: 650; }
+#essexville input { width: 100%; height: 40px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#essexville .jump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+#essexville button {
+  cursor: pointer;
+  padding: 3px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid #738896;
+  border-radius: 4px;
+  font: 600 0.85rem/1.3 system-ui, sans-serif;
+}
+#essexville button:hover { background: #ebf0ef; }
+#essexville button[aria-pressed="true"] { background: var(--accent); color: white; }
+#essexville summary { font-weight: 650; color: var(--accent); cursor: pointer; padding: 12px 0; }
+#essexville :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#essexville table { width: 100%; text-align: right; border-collapse: collapse; }
+#essexville caption { font-weight: 600; margin-bottom: 5px; }
+#essexville :is(th, td) { padding: 6px 2px; border-bottom: 1px solid var(--rule); }
+#essexville th:first-child { text-align: left; }
+@media (max-width: 360px) {
+  #essexville .jump { grid-template-columns: 1fr 1fr; }
+  #essexville .hours span:nth-child(even) { visibility: hidden; }
+  #essexville table { font-size: 0.8rem; }
+}
