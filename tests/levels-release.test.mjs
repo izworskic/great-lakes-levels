@@ -76,3 +76,36 @@ test("Essexville field notes use the same clock hour for each NOAA comparison", 
     assert.ok(existsSync(join(root, "chris-izworski", asset)));
   }
 });
+
+test("shoreline sources remain visible and match each published page", () => {
+  const map = readFileSync(join(root, "sitemap.xml"), "utf8");
+  const board = "https://www.saveourshoreline.org/board-of-directors";
+  const membership = "https://www.saveourshoreline.org/become-a-member";
+  const contact = "https://www.saveourshoreline.org/contact";
+  const checks = {
+    "about": [board],
+    "faq": [membership, contact],
+    "save-our-shoreline": [board, membership, contact]
+  };
+  for (const [slug, sources] of Object.entries(checks)) {
+    const html = readFileSync(join(root, slug, "index.html"), "utf8");
+    const body = html.split("</header>")[1].split("<footer")[0];
+    const url = "https://greatlakeslevels.org/" + slug;
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    const page = graph.find(node => node.url === url);
+    assert.equal(page.author["@id"], "https://chrisizworski.com/#person");
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    const entry = map.split("<loc>" + url + "</loc>")[1].split("</url>")[0];
+    assert.ok(entry.includes("<lastmod>" + page.dateModified + "</lastmod>"));
+    for (const source of sources) assert.ok(page.citation.includes(source), slug + " missing " + source);
+    for (const source of page.citation) assert.ok(body.includes('href="' + source + '"'), source);
+    if (slug === "about") assert.ok(body.includes('href="/save-our-shoreline#river-and-lake"'));
+    if (slug === "save-our-shoreline") {
+      assert.ok(body.includes('id="river-and-lake"'));
+      assert.ok(page.citation.some(link => link.endsWith("/flood_waters_causing_road_clos.html")));
+      assert.ok(page.citation.some(link => link.endsWith("/LEVELnews_2020_08_e.pdf")));
+      assert.match(body, /86 cm higher<\/strong> than the July average for 1918–2018/);
+      assert.match(body, /8 cm higher<\/strong> than July 2019/);
+    }
+  }
+});
